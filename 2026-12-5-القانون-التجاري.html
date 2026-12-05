@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كلية الحقوق / الشركات التجارية</title>
+
+  <!-- Bootstrap 5 RTL CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Arabic Google Font (Cairo) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --blue-primary: #0b335c;
+      --blue-secondary: #1565a0;
+      --blue-accent: #2185c5;
+      --blue-soft: #eef5fc;
+      --blue-border: #c9dff5;
+      --text-dark: #0f2942;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      color: var(--text-dark);
+      background-color: #f6faff;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .navbar-law {
+      background: linear-gradient(90deg, var(--blue-primary), var(--blue-secondary));
+      box-shadow: 0 4px 18px rgba(11, 51, 92, 0.22);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .nav-link {
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9) !important;
+      font-size: 0.92rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #ffffff !important;
+    }
+
+    /* Hero */
+    .hero-section {
+      background: radial-gradient(circle at top right, #1b76b8 0%, #0b335c 65%, #061c33 100%);
+      color: #ffffff;
+      padding: 4.5rem 0 3.75rem;
+    }
+
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #e3f2fd;
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      padding: 1.5rem;
+    }
+
+    /* Search Box */
+    .search-wrapper {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      padding: 0.75rem;
+    }
+
+    /* Section Headers */
+    .section-header {
+      margin-bottom: 2rem;
+    }
+
+    .section-tag {
+      color: var(--blue-secondary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      color: var(--blue-primary);
+      font-weight: 800;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 65px;
+      height: 4px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--blue-secondary), var(--blue-accent));
+    }
+
+    /* Clickable Law Cards */
+    .law-card {
+      background: #ffffff;
+      border: 1px solid var(--blue-border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      height: 100%;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .law-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 30px rgba(11, 51, 92, 0.14);
+      border-color: var(--blue-secondary);
+    }
+
+    .law-card .expand-hint {
+      position: absolute;
+      top: 1.15rem;
+      left: 1.15rem;
+      background: var(--blue-soft);
+      color: var(--blue-secondary);
+      border-radius: 8px;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .law-card:hover .expand-hint {
+      background: var(--blue-primary);
+      color: #ffffff;
+    }
+
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      color: var(--blue-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .ref-tag {
+      display: inline-block;
+      background-color: var(--blue-soft);
+      color: var(--blue-primary);
+      border: 1px solid var(--blue-border);
+      border-radius: 6px;
+      padding: 0.1rem 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 0.4rem;
+    }
+
+    /* Table */
+    .filter-btn.active {
+      background-color: var(--blue-primary) !important;
+      border-color: var(--blue-primary) !important;
+      color: #fff !important;
+    }
+
+    .table-blue thead {
+      background-color: var(--blue-primary);
+      color: #ffffff;
+    }
+
+    .table-blue tbody tr {
+      cursor: pointer;
+    }
+
+    .table-blue tbody tr:hover {
+      background-color: var(--blue-soft);
+    }
+
+    /* Custom Blue Popup Modal */
+    .modal-law .modal-content {
+      border: 2px solid var(--blue-secondary);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 55px rgba(11, 51, 92, 0.32);
+    }
+
+    .modal-law .modal-header {
+      background: linear-gradient(90deg, var(--blue-primary), var(--blue-secondary));
+      color: #ffffff;
+      border-bottom: none;
+      padding: 1.35rem 1.75rem;
+    }
+
+    .modal-law .modal-body {
+      background-color: #ffffff;
+      padding: 2rem 1.75rem;
+      font-size: 1.08rem;
+      line-height: 1.9;
+      color: var(--text-dark);
+    }
+
+    .modal-law .modal-body p {
+      margin-bottom: 1rem;
+      background: #f8fbff;
+      border-right: 4px solid var(--blue-accent);
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+    }
+
+    .modal-law .modal-footer {
+      background-color: var(--blue-soft);
+      border-top: 1px solid var(--blue-border);
+      padding: 1rem 1.75rem;
+    }
+
+    /* Highlighted Search Match */
+    mark.search-highlight {
+      background-color: #ffe082;
+      color: #0b335c;
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+
+    /* Accordion */
+    .accordion-button:not(.collapsed) {
+      background-color: var(--blue-soft);
+      color: var(--blue-primary);
+      font-weight: 700;
+    }
+
+    .footer-law {
+      background: var(--blue-primary);
+      color: rgba(255, 255, 255, 0.88);
+      padding: 2.25rem 0;
+      margin-top: 4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-law sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
+        <i class="bi bi-bank2"></i>
+        <span>كلية الحقوق / الشركات التجارية</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#lawNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="lawNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#foundations">الأسس والطبيعة</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pillars">الأركان والشخصية</a></li>
+          <li class="nav-item"><a class="nav-link" href="#categories">طوائف الشركات</a></li>
+          <li class="nav-item"><a class="nav-link" href="#dissolution">الانقضاء والتصفية</a></li>
+          <li class="nav-item"><a class="nav-link" href="#commercial-theory">النظرية العامة للتجاري</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">مراجعة تفاعلية</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- المقدمة الرئيسية وشريط البحث -->
+  <header id="top" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="hero-badge"><i class="bi bi-book-half me-1"></i> مرجع أكاديمي تفاعلي — العام الجامعي 2026 / 2027</span>
+          <h1 class="display-5 fw-bold mb-3">كلية الحقوق / الشركات التجارية</h1>
+          <p class="lead mb-4" style="color: #dceeff;">
+            اضغط على أي <strong>كارت</strong> أو <strong>صف في الجدول</strong> لعرضه في نافذة منبثقة مكبّرة ومخصصة للقراءة المعمّقة، أو استخدم البحث الفوري للوصول لأي قاعدة قانونية.
+          </p>
+
+          <!-- أداة البحث الفوري -->
+          <div class="search-wrapper mb-3">
+            <div class="input-group input-group-lg">
+              <span class="input-group-text bg-white text-primary border-0"><i class="bi bi-search"></i></span>
+              <input type="text" id="globalSearchInput" class="form-control border-0" placeholder="ابحث في الكروت والجداول (مثال: شرط الأسد، الشخص الواحد، الكمبيالة، التقادم)..." />
+              <button class="btn btn-light text-primary fw-bold border-0" type="button" id="clearSearchBtn" title="مسح البحث">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-2 px-1 small text-white-50">
+              <span id="searchStatsText">يعرض جميع الكروت والعناصر الدراسية</span>
+              <span><i class="bi bi-arrows-angle-expand me-1"></i>انقر على أي كارت للتكبير</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="hero-card">
+            <h5 class="fw-bold mb-3"><i class="bi bi-info-circle me-2"></i>البيانات المرجعية للملفين</h5>
+            <ul class="list-unstyled small vstack gap-2 mb-0">
+              <li>
+                <strong>ملف (خرائط الشركات التجارية.pdf — 30 صفحة):</strong> الشركات التجارية (الأسس العامة، شركات الأشخاص، شركات الأموال، الشركات المختلطة) — د. نهال يحيى أحمد البنا، مدرس القانون التجاري والبحري بكلية الحقوق جامعة الإسكندرية، إعداد وإشراف Law Heroes Team (ندى هاني)، 2026–2027.
+                <div class="ref-tag bg-white text-primary">خرائط الشركات التجارية.pdf — ص 1، ص 2</div>
+              </li>
+              <li>
+                <strong>ملف (خرائط النظرية العامة في القانون التجاري.pdf — 21 صفحة):</strong> دراسة تفصيلية شاملة (الأعمال التجارية، التجار، الأموال التجارية) مبنية على منهج د. محمد السيد الفقي، أستاذ ورئيس قسم القانون التجاري والبحري وعميد كلية الحقوق جامعة الإسكندرية، 2026/2027.
+                <div class="ref-tag bg-white text-primary">خرائط النظرية العامة في القانون التجاري.pdf — ص 1، ص 2</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- رسالة عدم وجود نتائج بحث -->
+  <div class="container mt-4 d-none" id="noResultsAlert">
+    <div class="alert alert-primary d-flex align-items-center justify-content-between shadow-sm rounded-3">
+      <div><i class="bi bi-info-circle-fill me-2"></i>لا توجد كروت أو بنود مطابقة لعبارة البحث المدخلة.</div>
+      <button type="button" class="btn btn-sm btn-primary" id="resetSearchFromAlert">إظهار الكل</button>
+    </div>
+  </div>
+
+  <main class="container my-5">
+
+    <!-- المحور الأول: الأسس العامة والطبيعة القانونية -->
+    <section id="foundations" class="py-4 searchable-section">
+      <div class="section-header">
+        <span class="section-tag">القسم الأول</span>
+        <h2 class="section-title">الأسس العامة، الغرض، الطبيعة القانونية، ومعيار التجارية</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card popup-card" data-category="الأسس العامة">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-clock-history"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">التطور التاريخي والدوافع</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                مرت الأنشطة من العصور الوسطى (نشاط إنتاجي زراعي، نظام إقطاعي، ازدراء للنشاط التجاري)، ثم صعود البرجوازية ونمو التجارة وتوسع المبادلات وظهور طبقة التجار، وصولاً للثورة الصناعية وتطور الآلة والرأسمالية وظهور شركات المساهمة كأداة للرأسمالية ضخمة (حسب جورج ريبير).
+              </p>
+              <p class="small text-secondary mb-2">
+                <strong>الدافع الاقتصادي:</strong> تجميع الأنشطة ورؤوس الأموال، تعزيز الثقة في الأسواق، والتمويل الائتماني لمشروعات يعجز الفرد عن تنفيذها وحده. <strong>الدافع القانوني والاجتماعي:</strong> حماية الملكية الشخصية وتنظيم الضرائب، تطبيق نظرية (وحدة الذمة المالية) لأوبري ورو للفصل بين الذمة الشخصية ورأس المال المخصص للنشاط، وضمان استقرار النشاط وانتقاله عبر الأجيال (عدم انقضاء الشركة بوفاة المؤسسين في شركات الأموال).
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط الشركات التجارية.pdf — ص 3</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card popup-card" data-category="الأسس العامة">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-diagram-3"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">الماهية والتمييز عن المشروع</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                تعريف الشركة (المادة 505 مدني مصري): عقد بمقتضاه يلتزم شخصان أو أكثر بأن يساهم كل منهم في مشروع مالي، بتقديم حصة من مال أو من عمل، لاقتسام ما قد ينشأ عن هذا المشروع من ربح أو خسارة؛ وتجاوز التطور التشريعي اشتراط تعدد الشركاء مطلقاً (مثل شركة الشخص الواحد — قانون 4 لسنة 2018).
+              </p>
+              <p class="small text-secondary mb-2">
+                <strong>المشروع (L'entreprise):</strong> مفهوم اقتصادي يقوم على تنظيم عناصر بشرية ومادية ومالية لممارسة نشاط معين ولا يستلزم شركة (قد يكون مشروعاً فردياً). <strong>الشركة (Société):</strong> الإطار القانوني الذي يرتديه المشروع، وتصبح كياناً مستقلاً عن الشركاء باكتساب الشخصية الاعتبارية. وفي التجربة الفرنسية (قانون 2010 EIRL وقانون 2022) نُظم المقاول الفردي بفصل الذمة المهنية عن الشخصية دون إنشاء شخص اعتباري جديد، مما يؤكد أن الفصل المالي لا يشترط وجود شركة.
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط الشركات التجارية.pdf — ص 4</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card popup-card" data-category="الأسس العامة">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-globe-central-south"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">تطور الغرض والمصلحة الاجتماعية</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                <strong>المفهوم التقليدي:</strong> تحقيق الربح المالي وفق المادة 505 مدني مصري و1832 مدني فرنسي (اقتسام الأرباح أو الانتفاع بالوفر الاقتصادي وتحمل الخسائر).
+              </p>
+              <p class="small text-secondary mb-2">
+                <strong>التطور الحديث (المصلحة الاجتماعية):</strong> قانون PACTE الفرنسي 2019 وتعديل المادة 1833؛ تدار الشركة في ضوء مصلحتها الاجتماعية مع أخذ القضايا الاجتماعية والبيئية في الاعتبار، وهي تخص الكيان المستقل ولا تتطابق مع المصالح الفردية للشركاء. ومن المفاهيم المتقدمة (المادة 1835 فرنسي): سبب الوجود (Raison d'être) بإدراج أهداف مجتمعية بالنظام الأساسي، والشركة ذات المهمة (Société à mission) بأهداف اجتماعية وبيئية ملزمة تخضع لرقابة. وتعليقاً فقهياً: لم ينقل المشرع المصري قانون PACTE بذات الصياغة، لكنه يمثل اتجاهاً حديثاً يوسع التزامات الإدارة.
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط الشركات التجارية.pdf — ص 5</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 searchable-item">
+          <div class="law-card popup-card" data-category="الأسس العامة">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-sliders"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">الطبيعة القانونية (تكييف الشركة)</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                <strong>1. الشركة كعقد (التكييف التقليدي):</strong> العقد هو النواة (مادة 505) ويسود مبدأ حرية التعاقد خاصة في شركات الأشخاص؛ ونُقد بأن الشركة تكتسب شخصية معنوية مستقلة، والعقد يتطلب التزامات متبادلة بينما الشركاء يهدفون لغاية مشتركة، والتعديل يتم بالأغلبية لا بالإجماع، وشركة الشخص الواحد تهدم التكييف العقدي الخالص.
+              </p>
+              <p class="small text-secondary mb-2">
+                <strong>2. الشركة كنظام / مؤسسة:</strong> أساسها تدخل المشرع بنصوص آمرة لتنظيم الشركة (خاصة المساهمة) لحماية الاقتصاد والمساهمين؛ ونُقد بأن الإرادة للمشرع بينما أساس دخول الشريك الرضا التعاقدي وقبول القواعد، والنصوص الآمرة موجودة في العقود المدنية أيضاً لحماية الطرف الأضعف.
+              </p>
+              <p class="small text-secondary mb-2">
+                <strong>3. الشركة كمشروع اقتصادي (الاتجاه الراجح):</strong> مزيج بين العقد والنظام؛ وحدة اقتصادية بتنظيم قانوني، يتفوق العقد في شركات الأشخاص والنظام في شركات الأموال، وتعود الشروط العقدية لشركات الأموال كشروط تقييد تداول الأسهم.
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط الشركات التجارية.pdf — ص 6</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 searchable-item">
+          <div class="law-card popup-card" data-category="الأسس العامة">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-arrow-left-right"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">التفرقة بين الشركة المدنية والتجارية</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                <strong>المعيار الموضوعي التقليدي:</strong> يقوم على طبيعة النشاط؛ المدنية نشاطها مدني (زراعة، مهن حرة، أعمال وجوه، مضاربة) والتجارية نشاطها تجاري، وكلاهما يهدف للربح. <strong>المعيار الشكلي الحالي:</strong> المادة 10 فقرة 2 تجارة 17 لسنة 1999: يكون تاجراً كل شركة تتخذ أحد الأشكال المنصوص عليها أياً كان الغرض، وتأسيس الشركات التجارية عمل تجاري منفرد (مادة 4 فقرة 3).
+              </p>
+              <p class="small text-secondary mb-2">
+                <strong>أوجه المقارنة:</strong> السجل والدفاتر (المدنية لا تلتزم / التجارية تلتزم بالقيد في السجل ومسك الدفاتر)؛ الإفلاس (المدنية تخضع للإعسار المدني / التجارية تخضع للإفلاس والصلح الواقي)؛ التقادم للمطالبة بالديون بعد الانقضاء (المدنية 15 سنة / التجارية تقادم خمسي 5 سنوات)؛ التضامن بين الشركاء (المدنية لا تضامن إلا بنص أو اتفاق، وكل شريك يُسأل بنسبة حصته وفق مادة 528 مدني / التجارية تضامن بقوة القانون وهو من النظام العام).
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط الشركات التجارية.pdf — ص 7</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- المحور الثاني: الأركان، البطلان، والشخصية المعنوية -->
+    <section id="pillars" class="py-5 searchable-section">
+      <div class="section-header">
+        <span class="section-tag">القسم الثاني</span>
+        <h2 class="section-title">الأركان الموضوعية والشكلية، البطلان، والشخصية المعنوية</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card popup-card" data-category="الأركان والشخصية">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-person-check"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">الأركان الموضوعية العامة (1): الرضا والأهلية</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                <strong>أولاً — الرضا:</strong> يجب أن يكون موجوداً وخالياً من العيوب (الغلط، التدليس، الإكراه، الاستغلال). يبطل الغلط العقد متى وقع على الصفة الجوهرية (كاعتقاد الشريك أنها مسؤولية محدودة فتبين أنها تضامن). والغلط في شخص الشريك لا يُعتد به إلا إذا كان لشخصيته اعتبار خاص كما في شركات الأشخاص. ووفق المادة 123 مدني، مجرد الغلط في الحساب أو غلطات القلم لا يؤثر في صحة العقد ويجب تصحيحه.
+              </p>
+              <p class="small text-secondary mb-2">
+                <strong>ثانياً — الأهلية:</strong> الشركة تصرف دائر بين النفع والضرر، فيُشترط بلوغ سن الرشد (21 عاماً) والخلو من عوارض الأهلية. أحكام القاصر: المأذون له بالتجارة يحق له الدخول كشريك متضامن في حدود الإذن؛ وفي شركات المساهمة والتوصية كشريك موصي يجوز استثمار أموال القاصر فيها لأن مسؤوليته تتحدد بحصته ولا يكتسب صفة التاجر، وذلك بقرار محكمة وموافقة الولي.
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط الشركات التجارية.pdf — ص 9</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card popup-card" data-category="الأركان والشخصية">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-briefcase"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">الأركان الموضوعية العامة (2): المحل والسبب</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                <strong>ثالثاً — المحل:</strong> هو موضوع النشاط الذي استهدف الشركاء تحقيقه، ويختلف عن (محل التزام الشريك) وهو تقديم الحصة (المادة 136 مدني). شروطه: أن يكون مشروعاً، ممكناً، ومحدداً؛ ولا تكفي المشروعية الظاهرة إذا كان الغرض الحقيقي مخفياً ومخالفاً للنظام العام والآداب. وأثره في الإدارة: صياغة الغرض بدقة ترسم حدود سلطات القائمين على الإدارة.
+              </p>
+              <p class="small text-secondary mb-2">
+                <strong>رابعاً — السبب:</strong> هو الباعث الدافع لالتزام الشريك، ويجب أن يكون مشروعاً. ويرى بعض الفقه اندماج محل الشركة وسببها؛ فإذا كان النشاط مشروعاً كان السبب مشروعاً. وتنبيه قانوني: مشروعية الغرض تتعلق بصحة النشاط ذاته (ألا يخالف القانون)، بينما المصلحة الاجتماعية تتعلق بكيفية إدارة الشركة وغاية القرارات (مراعاة الآثار البيئية والمجتمعية حتى لو كان الغرض مشروعاً).
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط الشركات التجارية.pdf — ص 10</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card popup-card" data-category="الأركان والشخصية">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-cash-coin"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">الأركان الموضوعية الخاصة (1): التعدد والحصص</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                <strong>أولاً — تعدد الشركاء:</strong> الأصل العام (المادة 505) شخصان أو أكثر ويمثل جوهر الشركة التقليدية، والاستثناء الحديث شركة الشخص الواحد كخروج تشريعي.
+              </p>
+              <p class="small text-secondary mb-2">
+                <strong>ثانياً — تقديم الحصص:</strong> رأس مال الشركة هو الضمان العام لدائنيها، ويجب توثيقه وتحديد الأنصبة في عقد التأسيس (ومخطط توزيع الحصص المئوية للشركاء على 100%). أنواعها: (1) حصة نقدية: مبلغ نقدي، يبدأ سريان الفوائد والتعويض بمجرد التأخير أو الطلب وللمصفي طلبها بعد الانقضاء. (2) حصة عينية: أصول مادية (عقار، منقول) تخضع لأحكام نقل الملكية وهلاك المبيع. (3) حصة بعمل: تقديم خبرة فنية جوهرية، لا تدخل في تكوين رأس المال المادي ولا يجوز أن تكون مجرد نفوذ أو سمعة.
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط الشركات التجارية.pdf — ص 11، ص 12</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card popup-card" data-category="الأركان والشخصية">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-pie-chart"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">الأركان الموضوعية الخاصة (2): الأرباح ونية الاشتراك</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                <strong>ثالثاً — اقتسام الأرباح والخسائر:</strong> الأصل حرية الاتفاق بالعقد؛ وإن خلا العقد يُحدَّد النصيب بنسبة الحصة في رأس المال، وإن ذُكر نصيب الربح فقط قيس عليه نصيب الخسارة والعكس، وشريك العمل يُحسب نصيبه بمقدار فائدة الشركة منه. <strong>حظر شرط الأسد:</strong> شرط يعفي شريكاً تماماً من تحمل الخسائر أو يمنحه كل الأرباح أو يحرمه منها، وجزاؤه البطلان المطلق للشركة.
+              </p>
+              <p class="small text-secondary mb-2">
+                <strong>رابعاً — نية الاشتراك (Affectio Societatis):</strong> ركن جوهري عناصره: (1) التعاون الإرادي الإيجابي والمستمر لتحقيق غرض الشركة، (2) المساواة القانونية بين الشركاء (لا تنشأ علاقة تبعية كالعامل ورب العمل). وغيابها يحول العقد لعلاقة أخرى كالقرض الصوري أو عقد العمل.
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط الشركات التجارية.pdf — ص 13</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card popup-card" data-category="الأركان والشخصية">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-shield-exclamation"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">الأركان الشكلية والبطلان والشركة الفعلية</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                <strong>الكتابة:</strong> شرط لازم للانعقاد والإثبات في جميع الشركات ما عدا المحاصة، ويكون العقد مكتوباً رسمياً أو عرفياً مصدقاً عليه. <strong>الشهر:</strong> إجراءات خاصة (إيداع، لصق، نشر في الصحف أو السجل التجاري) لإعلام الغير؛ ففي شركات التضامن تكتسب الشخصية بمجرد العقد ولا يُحتج بها إلا بالشهر، وفي شركات الأموال يعلق ميلاد الشخصية تماماً على الشهر، وتُعفى المحاصة لاعتمادها على الاستتار.
+              </p>
+              <p class="small text-secondary mb-2">
+                <strong>البطلان:</strong> المطلق (تخلف ركن موضوعي كالرضا أو عدم مشروعية المحل/السبب أو شرط الأسد؛ لكل ذي مصلحة وتقضي به المحكمة تلقائياً؛ إعدام وجود الشركة، وفي شركات الأموال يقتصر على الشريك المعيب). النسبي (نقص أهلية أو عيب رضا؛ لصاحب الشأن فقط ولا تقضي به المحكمة تلقائياً). ذو الطبيعة الخاصة (تخلف الكتابة أو الشهر؛ للشركاء والغير، ولا يحتج الشركاء به قبل الغير وأثره للمستقبل فقط، وللغير التمسك به لحماية حقوقهم بأثر رجعي). <strong>الشركة الفعلية:</strong> استثناء بقصر أثر البطلان على المستقبل وتصفية الشركة واقعياً إذا باشرت أعمالها وأصبحت دائنة أو مدينة قبل الحكم، ولا تُطبق عند مخالفة النظام العام والآداب.
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط الشركات التجارية.pdf — ص 14، ص 15، ص 16</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card popup-card" data-category="الأركان والشخصية">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-building-check"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">آثار اكتساب الشخصية المعنوية</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                تبدأ مع استيفاء التأسيس والشهر وتبقى طوال التصفية بالقدر اللازم لها. وتشمل: <strong>الذمة المالية المستقلة</strong> (أصول الشركة ملك لها وليست ملكية شائعة، ولا مقاصة بين ديون الشركة وديون الشريك الشخصية)؛ <strong>الاسم التجاري</strong> (يُشتق من الغرض في الأموال أو أسماء المتضامنين في الأشخاص، ويختلف عن العلامة التجارية للمنتج)؛ <strong>الأهلية والتمثيل</strong> (أهلية أداء في حدود غرضها ويمثلها المدير أو المجلس)؛ <strong>الموطن</strong> (المركز الرئيسي للإدارة الفعلية ويحدد الاختصاص القضائي والإعلان)؛ <strong>الجنسية</strong> (تتحدد بمركز الإدارة الرئيسي ويرفض المشرع معيار الرقابة).
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط الشركات التجارية.pdf — ص 17</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- المحور الثالث: طوائف الشركات ومصفوفة المقارنة -->
+    <section id="categories" class="py-4 searchable-section">
+      <div class="section-header d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+        <div>
+          <span class="section-tag">القسم الثالث</span>
+          <h2 class="section-title">طوائف الشركات ومصفوفة المقارنة الشاملة</h2>
+        </div>
+        <div class="btn-group flex-wrap" role="group">
+          <button type="button" class="btn btn-outline-primary filter-btn active" data-filter="all">الكل</button>
+          <button type="button" class="btn btn-outline-primary filter-btn" data-filter="أشخاص">شركات الأشخاص</button>
+          <button type="button" class="btn btn-outline-primary filter-btn" data-filter="أموال">شركات الأموال</button>
+          <button type="button" class="btn btn-outline-primary filter-btn" data-filter="مختلطة">الشركات المختلطة</button>
+        </div>
+      </div>
+
+      <div class="table-responsive law-card p-0 overflow-hidden mb-4" style="cursor: default;">
+        <table class="table table-blue align-middle mb-0 small">
+          <thead>
+            <tr>
+              <th class="py-3 px-3">النوع</th>
+              <th class="py-3 px-3">الطائفة</th>
+              <th class="py-3 px-3">شكل المسؤولية</th>
+              <th class="py-3 px-3">صفة التاجر</th>
+              <th class="py-3 px-3">تداول الحصص / الأسهم</th>
+              <th class="py-3 px-3">شكل الاسم / العنوان</th>
+              <th class="py-3 px-3">المرجع</th>
+            </tr>
+          </thead>
+          <tbody id="companiesTableBody">
+            <tr class="searchable-item popup-row" data-group="أشخاص" data-category="طوائف الشركات — أشخاص">
+              <td class="fw-bold px-3 row-title">شركة التضامن</td>
+              <td class="px-3"><span class="badge bg-primary">أشخاص</span></td>
+              <td class="px-3">مسؤولية شخصية وتضامنية مطلقة (نظام عام لا يُلغى باتفاق)</td>
+              <td class="px-3">نعم (يكتسب الشركاء صفة التاجر ويُشهر إفلاسه بإفلاس الشركة)</td>
+              <td class="px-3">غير قابلة للتداول إلا بموافقة جميع الشركاء</td>
+              <td class="px-3">أسماء شريك متضامن أو أكثر + (وشركاه)، دون اسم أجنبي</td>
+              <td class="px-3"><span class="ref-tag row-ref">خرائط الشركات التجارية.pdf — ص 8، 19، 20، 30</span></td>
+            </tr>
+            <tr class="searchable-item popup-row" data-group="أشخاص" data-category="طوائف الشركات — أشخاص">
+              <td class="fw-bold px-3 row-title">شركة التوصية البسيطة</td>
+              <td class="px-3"><span class="badge bg-primary">أشخاص</span></td>
+              <td class="px-3">المتضامن: مطلقة / الموصي: محدودة بحصته</td>
+              <td class="px-3">المتضامن فقط (الموصي لا يكتسبها)</td>
+              <td class="px-3">لا يجوز التداول كأصل</td>
+              <td class="px-3">أسماء الشركاء المتضامنين فقط (حظر ذكر الموصي م26، وحظر الإدارة الخارجية م31 مع جواز التفتيش الداخلي)</td>
+              <td class="px-3"><span class="ref-tag row-ref">خرائط الشركات التجارية.pdf — ص 8، 21، 30</span></td>
+            </tr>
+            <tr class="searchable-item popup-row" data-group="أشخاص" data-category="طوائف الشركات — أشخاص">
+              <td class="fw-bold px-3 row-title">شركة المحاصة</td>
+              <td class="px-3"><span class="badge bg-primary">أشخاص (مستترة)</span></td>
+              <td class="px-3">مدير المحاصة مسؤول أمام الغير باسمه الشخصي</td>
+              <td class="px-3">مدير المحاصة</td>
+              <td class="px-3">لا توجد حصص رسمية؛ إثباتها بكافة الطرق، وتتحول لتضامن فعلية لو ظهرت للغير</td>
+              <td class="px-3">لا اسم لها ولا شخصية معنوية ولا ذمة ولا موطن ولا شهر</td>
+              <td class="px-3"><span class="ref-tag row-ref">خرائط الشركات التجارية.pdf — ص 8، 22، 30</span></td>
+            </tr>
+            <tr class="searchable-item popup-row" data-group="أموال" data-category="طوائف الشركات — أموال">
+              <td class="fw-bold px-3 row-title">شركة المساهمة</td>
+              <td class="px-3"><span class="badge bg-info text-dark">أموال</span></td>
+              <td class="px-3">محدودة بقيمة الأسهم</td>
+              <td class="px-3">لا</td>
+              <td class="px-3">تداول حر عبر نظام الحفظ المركزي والقيد الدفتري (Misr Clear وفق قانون 93 لسنة 2000)؛ الأسهم اسمية بعد إلغاء لحاملها</td>
+              <td class="px-3">يُشتق من الغرض (واستثناءً اسم المؤسس)</td>
+              <td class="px-3"><span class="ref-tag row-ref">خرائط الشركات التجارية.pdf — ص 8، 23، 24، 25، 30</span></td>
+            </tr>
+            <tr class="searchable-item popup-row" data-group="أموال" data-category="طوائف الشركات — أموال">
+              <td class="fw-bold px-3 row-title">شركة الشخص الواحد</td>
+              <td class="px-3"><span class="badge bg-info text-dark">أموال (استثناء)</span></td>
+              <td class="px-3">محدودة برأس المال المخصص (وتضامن المؤسس في أمواله عند المبالغة في تقييم الحصص العينية)</td>
+              <td class="px-3">لا</td>
+              <td class="px-3">مملوكة لمؤسس وحيد (طبيعي أو اعتباري)، رأس المال مدفوع بالكامل عند التأسيس، ويُحظر الاكتتاب العام</td>
+              <td class="px-3">من الغرض / اسم المؤسس (فرع من ذ.م.م مادة 129 مكرر، قانون 4 لسنة 2018، لا تتخذ شكل مساهمة أو تضامن)</td>
+              <td class="px-3"><span class="ref-tag row-ref">خرائط الشركات التجارية.pdf — ص 8، 26، 27، 30</span></td>
+            </tr>
+            <tr class="searchable-item popup-row" data-group="مختلطة" data-category="طوائف الشركات — مختلطة">
+              <td class="fw-bold px-3 row-title">الشركة ذات المسؤولية المحدودة</td>
+              <td class="px-3"><span class="badge bg-secondary">مختلطة</span></td>
+              <td class="px-3">محدودة بالحصة (وضمان تضامني في فرق تقييم الحصص العينية إلا بإثبات عدم العلم)</td>
+              <td class="px-3">لا</td>
+              <td class="px-3">تداول مقيد ويخضع لحق الاسترداد لحماية الشركة من الأجانب، وحد أقصى للشركاء، وحظر الاكتتاب العام</td>
+              <td class="px-3">مستمد من الغرض / شريك</td>
+              <td class="px-3"><span class="ref-tag row-ref">خرائط الشركات التجارية.pdf — ص 8، 29، 30</span></td>
+            </tr>
+            <tr class="searchable-item popup-row" data-group="مختلطة" data-category="طوائف الشركات — مختلطة">
+              <td class="fw-bold px-3 row-title">شركة التوصية بالأسهم</td>
+              <td class="px-3"><span class="badge bg-secondary">مختلطة</span></td>
+              <td class="px-3">المتضامن (لا يقل عن 1): مطلقة / المساهم: محدودة بقيمة أسهمه</td>
+              <td class="px-3">المتضامن فقط</td>
+              <td class="px-3">رأس المال مقسم لأسهم قابلة للتداول للمساهمين؛ الإدارة للمتضامنين حتماً ولا يتدخل المساهم في الإدارة الخارجية</td>
+              <td class="px-3">أسماء الشركاء المتضامنين فقط</td>
+              <td class="px-3"><span class="ref-tag row-ref">خرائط الشركات التجارية.pdf — ص 8، 28، 30</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- تفاصيل إضافية عن الإدارة في التضامن والفرق بين السهم والسند -->
+      <div class="row g-4">
+        <div class="col-md-6 searchable-item">
+          <div class="law-card popup-card" data-category="طوائف الشركات">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-person-badge"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">الإدارة والمديرون في شركة التضامن</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                يمارس المدير جميع أعمال الإدارة العادية وتلتزم الشركة بتصرفاته تجاه الغير حسن النية، ومع تعدد المديرين تكون الإدارة انفرادية (مع حق الاعتراض) أو مشتركة (توقيع مجتمعين). عزل <strong>المدير النظامي</strong> (شريك معين بعقد التأسيس) يكون بإجماع الشركاء أو بحكم قضائي لأسباب قوية ويؤدي لانقضاء الشركة ما لم يُنص على غير ذلك؛ وعزل <strong>المدير غير النظامي</strong> (شريك معين باتفاق لاحق) يكون بأغلبية الشركاء ولا ينقضي الشركة؛ وعزل <strong>المدير الأجنبي</strong> (غير شريك) وفق الوكالة أو عقد العمل ولا يؤثر في كيان الشركة.
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط الشركات التجارية.pdf — ص 20</span>
+          </div>
+        </div>
+        <div class="col-md-6 searchable-item">
+          <div class="law-card popup-card" data-category="طوائف الشركات">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-file-earmark-bar-graph"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">الأوراق المالية: المقارنة بين السهم والسند</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                <strong>السهم (Share):</strong> صاحبه شريك مالك، وعائده أرباح متغيرة تحتمل الخسارة، وله حق حضور الجمعيات العمومية والتصويت والرقابة، وعند التصفية يسترد ويتحمل ما يتبقى بعد سداد الديون؛ وأنواعه نقدية (يُدفع ربعها عند التأسيس) وعينية. <strong>السند (Bond):</strong> صاحبه دائن مقرض طويل الأجل، وعائده فائدة ثابتة تُدفع أياً كانت نتيجة الشركة، ولا يتدخل في الإدارة ولا صوت له بالجمعية العمومية، وله امتياز وأولوية في السداد كدائن قبل المساهمين عند التصفية.
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط الشركات التجارية.pdf — ص 25</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- المحور الرابع: الانقضاء والتصفية والتقادم -->
+    <section id="dissolution" class="py-5 searchable-section">
+      <div class="section-header">
+        <span class="section-tag">القسم الرابع</span>
+        <h2 class="section-title">انقضاء الشركة، التصفية، والتقادم الخمسي</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card popup-card" data-category="الانقضاء والتصفية">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-door-closed"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">الأسباب العامة وبديل الحل</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                تشمل الأسباب العامة: (1) انقضاء الأجل المحدد ما لم يُجدد، (2) انتهاء الغرض الذي أنشئت من أجله أو استحالته، (3) هلاك مال الشركة كلياً أو جزءاً كبيراً يمنع استمرار النشاط، (4) الحل المبتسر بإجماع الشركاء، (5) الاندماج في شركة أخرى، (6) حكم المحكمة لأسباب مبررة بناءً على طلب شريك (نظام عام). وبديل الحل (المادة 531 مدني): طلب فصل الشريك المخطئ قضاءً لإنقاذ الشركة مع تقدير نصيبه يوم تقرر الفصل.
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط الشركات التجارية.pdf — ص 18</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card popup-card" data-category="الانقضاء والتصفية">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-person-dash"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">الأسباب الخاصة بشركات الأشخاص</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                تقوم على مبدأ زوال الاعتبار الشخصي: (أ) أسباب غير إرادية كالوفاة، الحجر، أو الإفلاس/الإعسار؛ (ب) أسباب إرادية (الانسحاب): في شركة غير محددة المدة يحق للشريك الانسحاب بإرادته المنفردة بإعلان الباقين بحسن نية وفي وقت لائق، وفي شركة محددة المدة لا يجوز إلا بحكم قضائي لأسباب مقبولة. والاستثناء الاتفاقي (شرط الاستمرار): الاتفاق مسبقاً على استمرار الشركة بين الباقين أو مع ورثة المتوفى (حتى القصر بضوابط تحميهم).
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط الشركات التجارية.pdf — ص 19</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card popup-card" data-category="الانقضاء والتصفية">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-hourglass-split"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">التصفية وقسمة الموجودات والتقادم</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                تظل الشركة محتفظة بشخصيتها المعنوية بالقدر اللازم للتصفية (وتُحل إذا انخفض الشركاء عن الحد الأدنى اثنين ولم يُتدارك العيب خلال 6 أشهر). يتولى (المصفي) الإدارة بدل المديرين، ويجرد الأصول والخصوم ويسدد الديون ثم يقسم الصافي (إن وجد) على الشركاء بحسب حصصهم. وتسقط حقوق دائني الشركة التجارية تجاه الشركاء بالتقادم الخمسي (5 سنوات من تاريخ شهر الانقضاء) استثناءً على التقادم المدني (15 سنة).
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط الشركات التجارية.pdf — ص 30</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- المحور الخامس: النظرية العامة في القانون التجاري -->
+    <section id="commercial-theory" class="py-4 searchable-section">
+      <div class="section-header">
+        <span class="section-tag">القسم الخامس</span>
+        <h2 class="section-title">النظرية العامة في القانون التجاري (الأعمال، التجار، المتجر)</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card popup-card" data-category="النظرية العامة للتجاري">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-journal-text"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">ذاتية القانون ومصادره ومعاييره</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                يستقل عن القانون المدني لضرورتين: <strong>السرعة</strong> (حرية الإثبات بكافة الطرق عكس المقيد بالكتابة فيما زاد عن 1000 جنيه وسهولة تداول الصكوك التجارية بالتظهير أو التسليم) و<strong>الائتمان</strong>. ومزج المشرع بين النظرية المادية والذاتية. والمصادر الإلزامية تصاعدياً: (1) الاتفاق، (2) التقنين التجاري رقم 17 لسنة 1999 (772 مادة في 5 أبواب)، (3) العرف والعادات التجارية، (4) القانون المدني (يُغلب النص التجاري ولو مكملاً على المدني ولو آمراً)؛ والتفسيرية: الفقه والقضاء. وضوابط تجارية العمل: المضاربة، التداول، والمقاولة/المشروع.
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط النظرية العامة في القانون التجاري.pdf — ص 3، 4، 5، 6</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card popup-card" data-category="النظرية العامة للتجاري">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-briefcase-fill"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">التمييز عن المدني والأعمال التجارية</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                في الاختصاص بمصر قضاء موحد ومحاكم اقتصادية متخصصة، والإثبات حر في التجاري ومقيد في المدني فيما زاد عن 1000 جنيه، والتضامن السلبي مفترض في التجاري، والإعذار أسرع، والمهلة القضائية مقيدة في التجاري، والتقادم 15 سنة مدنياً و7 سنوات بين التجار (والكمبيالة 3 سنوات أو سنة). وتُقسم الأعمال التجارية إلى: <strong>بطبيعتها</strong> (منفردة كشراء/استئجار منقول بقصد البيع/التأجير لربح، وتأسيس الشركات التجارية بالمعيار الشكلي، والأوراق التجارية كالكمبيالة والسند لأمر والشيك؛ وعلى وجه الاحتراف كالبنوك والصرافة والوكالات والمكاتب)؛ <strong>بالتبعية</strong> (مادة 8: صدور عمل مدني من تاجر لحاجات تجارته، وتُستثنى الكفالة كأصل، وبيع المتجر تجاري بالتبعية إن استغله التاجر ومدني إن ورثه ولم يستغله)؛ و<strong>مختلطة</strong> (مادة 3: تجاري لطرف ومدني لآخر).
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط النظرية العامة في القانون التجاري.pdf — ص 7، 8، 9، 10، 11، 12، 13، 14</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card popup-card" data-category="النظرية العامة للتجاري">
+            <span class="expand-hint"><i class="bi bi-arrows-fullscreen me-1"></i>تكبير</span>
+            <div class="icon-box"><i class="bi bi-shop"></i></div>
+            <h5 class="fw-bold text-primary card-title-text">التاجر، الدفاتر، المتجر، والملكية الصناعية</h5>
+            <div class="card-body-text">
+              <p class="small text-secondary mb-2">
+                يكتسب صفة التاجر (مادة 10) من يزاول على وجه الاحتراف باسمه ولحسابه عملاً تجارياً (كالتاجر المستتر لا العامل أو مدير الفرع)، والسن العامة 21 سنة (القاصر المصري 18 سنة بإذن المحكمة، والقاصر الأجنبي يخضع لقانون جنسيته ولإذن المحكمة المصرية، والمرأة الأجنبية المتزوجة م15، والدولة لا تكتسب الصفة ولا تُشهر إفلاسها). وتلزم الدفاتر التجارية ولها حجية (م17 إثبات وم70)، ويُحظر الاطلاع العام إلا في التركات والأموال المشاعة والشركات (م28). <strong>المتجر:</strong> مجموع واقعي بلا ذمة مستقلة يضم عناصر مادية ومعنوية (الشرط الإلزامي: الاتصال بالعملاء والسمعة)، وعقد بيعه (قانون 11 لسنة 1940) شكلي يتطلب الكتابة والشهر. <strong>الملكية الصناعية (قانون 82 لسنة 2002):</strong> العلامة التجارية (التمييز والجدة) والاسم التجاري (يميز المنشأة وتُحمى بدعوى المنافسة غير المشروعة).
+              </p>
+            </div>
+            <span class="ref-tag card-ref-text">خرائط النظرية العامة في القانون التجاري.pdf — ص 15، 16، 17، 18، 19، 20، 21</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- مراجعة تفاعلية -->
+    <section id="faq" class="py-4 searchable-section">
+      <div class="section-header">
+        <span class="section-tag">القسم السادس</span>
+        <h2 class="section-title">أسئلة مراجعة سريعة</h2>
+      </div>
+      <div class="accordion shadow-sm rounded-3 overflow-hidden" id="lawAccordion">
+        <div class="accordion-item searchable-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+              ما الفرق بين "محل الشركة" و"محل التزام الشريك" و"السبب"؟
+            </button>
+          </h2>
+          <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#lawAccordion">
+            <div class="accordion-body">
+              محل الشركة هو موضوع النشاط الذي استهدف الشركاء تحقيقه، بينما محل التزام الشريك هو تقديم الحصة (نقدية، عينية، أو عمل)، والسبب هو الباعث الدافع لالتزام الشريك ويجب أن يكون مشروعاً. <span class="ref-tag">خرائط الشركات التجارية.pdf — ص 10، 11</span>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item searchable-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+              متى يكون بيع المتجر عملاً تجارياً بالتبعية ومتى يكون مدنياً؟
+            </button>
+          </h2>
+          <div id="q2" class="accordion-collapse collapse" data-bs-parent="#lawAccordion">
+            <div class="accordion-body">
+              يكون تجارياً بالتبعية إذا باعه تاجر كان يستغله لحاجات تجارته، ويكون مدنياً إذا باعه شخص ورثه ولم يستغله قط لانتفاء عنصر الوساطة. <span class="ref-tag">خرائط النظرية العامة في القانون التجاري.pdf — ص 12، 13</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- النافذة المنبثقة المخصصة والمكبّرة للكروت (Popup Modal) -->
+  <div class="modal fade modal-law" id="cardDetailModal" tabindex="-1" aria-labelledby="cardDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="badge bg-light text-primary mb-1" id="modalCategoryBadge">القسم</span>
+            <h4 class="modal-title fw-bold mb-0" id="cardDetailModalLabel">عنوان الكارت</h4>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        </div>
+        <div class="modal-body" id="modalBodyContent">
+          <!-- يُملأ تلقائياً عند الضغط على أي كارت أو صف -->
+        </div>
+        <div class="modal-footer d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <span class="ref-tag m-0" id="modalRefBadge">المرجع</span>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-primary btn-sm fw-bold" id="prevCardBtn">
+              <i class="bi bi-arrow-right me-1"></i>السابق
+            </button>
+            <button type="button" class="btn btn-outline-primary btn-sm fw-bold" id="nextCardBtn">
+              التالي<i class="bi bi-arrow-left ms-1"></i>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm fw-bold" id="copyCardBtn">
+              <i class="bi bi-clipboard me-1"></i>نسخ النص
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm fw-bold" data-bs-dismiss="modal">إغلاق</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer-law">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <div><strong>كلية الحقوق / الشركات التجارية</strong> — مرجع مبوب بلون أزرق مع بحث فوري وعرض منبثق للكروت</div>
+      <div class="small" id="currentYearText"></div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // 1. تصفية جدول الشركات حسب الطائفة
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const tableRows = document.querySelectorAll('#companiesTableBody tr');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const selectedGroup = btn.getAttribute('data-filter');
+
+        tableRows.forEach((row) => {
+          const rowGroup = row.getAttribute('data-group');
+          row.style.display = (selectedGroup === 'all' || rowGroup === selectedGroup) ? '' : 'none';
+        });
+      });
+    });
+
+    // 2. البحث الفوري الشامل مع عداد النتائج وزر المسح
+    const searchInput = document.getElementById('globalSearchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const resetSearchFromAlert = document.getElementById('resetSearchFromAlert');
+    const searchStatsText = document.getElementById('searchStatsText');
+    const noResultsAlert = document.getElementById('noResultsAlert');
+    const searchableItems = Array.from(document.querySelectorAll('.searchable-item'));
+
+    function runSearch(query) {
+      const term = query.trim().toLowerCase();
+      let visibleCount = 0;
+
+      searchableItems.forEach((item) => {
+        const text = item.textContent.toLowerCase();
+        const isMatch = term === '' || text.includes(term);
+        item.style.display = isMatch ? '' : 'none';
+        if (isMatch) visibleCount++;
+      });
+
+      if (term === '') {
+        searchStatsText.textContent = `يعرض جميع الكروت والعناصر الدراسية (${searchableItems.length} عنصر)`;
+        noResultsAlert.classList.add('d-none');
+      } else {
+        searchStatsText.textContent = `نتائج البحث عن "${query.trim()}": ${visibleCount} عنصر مطابق`;
+        if (visibleCount === 0) {
+          noResultsAlert.classList.remove('d-none');
+        } else {
+          noResultsAlert.classList.add('d-none');
+        }
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => runSearch(e.target.value));
+    }
+
+    function resetAllSearch() {
+      searchInput.value = '';
+      runSearch('');
+      searchInput.focus();
+    }
+
+    if (clearSearchBtn) clearSearchBtn.addEventListener('click', resetAllSearch);
+    if (resetSearchFromAlert) resetSearchFromAlert.addEventListener('click', resetAllSearch);
+
+    // 3. فتح الكروت وصفوف الجدول في نافذة منبثقة مخصصة وكبيرة (Popup Modal)
+    const detailModalEl = document.getElementById('cardDetailModal');
+    const detailModal = new bootstrap.Modal(detailModalEl);
+    const modalTitleEl = document.getElementById('cardDetailModalLabel');
+    const modalCategoryEl = document.getElementById('modalCategoryBadge');
+    const modalBodyEl = document.getElementById('modalBodyContent');
+    const modalRefEl = document.getElementById('modalRefBadge');
+    const prevCardBtn = document.getElementById('prevCardBtn');
+    const nextCardBtn = document.getElementById('nextCardBtn');
+    const copyCardBtn = document.getElementById('copyCardBtn');
+
+    const clickableCards = Array.from(document.querySelectorAll('.popup-card, .popup-row'));
+    let currentCardIndex = 0;
+
+    function openItemInModal(index) {
+      if (index < 0 || index >= clickableCards.length) return;
+      currentCardIndex = index;
+      const el = clickableCards[index];
+
+      if (el.classList.contains('popup-card')) {
+        const title = el.querySelector('.card-title-text')?.textContent || '';
+        const bodyHtml = el.querySelector('.card-body-text')?.innerHTML || '';
+        const ref = el.querySelector('.card-ref-text')?.textContent || '';
+        const category = el.getAttribute('data-category') || 'الشركات التجارية';
+
+        modalCategoryEl.textContent = category;
+        modalTitleEl.textContent = title;
+        modalBodyEl.innerHTML = bodyHtml;
+        modalRefEl.textContent = ref;
+      } else if (el.classList.contains('popup-row')) {
+        const cells = el.querySelectorAll('td');
+        const category = el.getAttribute('data-category') || 'طوائف الشركات';
+        const title = cells[0]?.textContent.trim() || '';
+        const ref = el.querySelector('.row-ref')?.textContent.trim() || '';
+
+        modalCategoryEl.textContent = category;
+        modalTitleEl.textContent = title;
+        modalBodyEl.innerHTML = `
+          <p><strong>الطائفة القانونية:</strong> ${cells[1]?.textContent.trim()}</p>
+          <p><strong>شكل المسؤولية:</strong> ${cells[2]?.textContent.trim()}</p>
+          <p><strong>اكتساب صفة التاجر:</strong> ${cells[3]?.textContent.trim()}</p>
+          <p><strong>تداول الحصص / الأسهم:</strong> ${cells[4]?.textContent.trim()}</p>
+          <p><strong>شكل الاسم / العنوان والسمات الجوهرية:</strong> ${cells[5]?.textContent.trim()}</p>
+        `;
+        modalRefEl.textContent = ref;
+      }
+
+      prevCardBtn.disabled = currentCardIndex === 0;
+      nextCardBtn.disabled = currentCardIndex === clickableCards.length - 1;
+      detailModal.show();
+    }
+
+    clickableCards.forEach((item, idx) => {
+      item.addEventListener('click', () => openItemInModal(idx));
+    });
+
+    prevCardBtn.addEventListener('click', () => {
+      if (currentCardIndex > 0) openItemInModal(currentCardIndex - 1);
+    });
+
+    nextCardBtn.addEventListener('click', () => {
+      if (currentCardIndex < clickableCards.length - 1) openItemInModal(currentCardIndex + 1);
+    });
+
+    copyCardBtn.addEventListener('click', () => {
+      const fullText = `${modalTitleEl.textContent}\n\n${modalBodyEl.innerText}\n\nالمرجع: ${modalRefEl.textContent}`;
+      navigator.clipboard.writeText(fullText).then(() => {
+        const originalHtml = copyCardBtn.innerHTML;
+        copyCardBtn.innerHTML = '<i class="bi bi-check2 me-1"></i>تم النسخ';
+        setTimeout(() => {
+          copyCardBtn.innerHTML = originalHtml;
+        }, 1500);
+      });
+    });
+
+    // 4. ضبط السنة تلقائياً
+    const yearEl = document.getElementById('currentYearText');
+    if (yearEl) {
+      yearEl.textContent = `© ${new Date().getFullYear()} كلية الحقوق / الشركات التجارية — جميع الحقوق محفوظة`;
+    }
+  </script>
+</body>
+</html>
