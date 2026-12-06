@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كلية الحقوق - الجرائم | قانون العقوبات - القسم الخاص</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #F6F4EF;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFECE6;
+      --bg-tint: #FBF9F5;
+      --navy-primary: #142238;
+      --navy-secondary: #1E3252;
+      --navy-soft: #E8EEF5;
+      --gold-accent: #9A742B;
+      --gold-light: #F7F1E3;
+      --gold-border: #DEC797;
+      --text-main: #1A1D24;
+      --text-muted: #555D6B;
+      --border-light: #E2DDD3;
+      --danger-soft: #FDF2F2;
+      --danger-border: #F3C6C6;
+      --danger-text: #8B1E1E;
+      --success-soft: #EFF8F3;
+      --success-border: #BCE3CE;
+      --success-text:"#165E40;
+--shadow-sm: 0 2px 8px rgba(20, 34, 56, 0.05);
+--shadow-md: 0 8px 24px rgba(20, 34, 56, 0.08);
+--radius-sm: 8px;
+--radius-md: 12px;
+--radius-lg: 16px;
+}
+
+    #165E40;
+--shadow-sm: 0 2px 8px rgba(20, 34, 56, 0.05);
+--shadow-md: 0 8px 24px rgba(20, 34, 56, 0.08);
+--radius-sm: 8px;
+--radius-md: 12px;
+--radius-lg: 16px;
+}
+
+```
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+.legal-quote,
+.hero-subtitle,
+.card-statute {
+  font-family: 'Amiri', serif;
+}
+
+/* Header */
+.site-header {
+  background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-secondary) 100%);
+  color: #FFFFFF;
+  border-bottom: 3px solid var(--gold-accent);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-md);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-emblem {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(222, 199, 151, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #F0D69E;
+}
+
+.brand-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+.brand-sub {
+  font-size: 0.78rem;
+  color: #CBD5E1;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: #E2E8F0;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #F5DFAC;
+}
+
+/* Hero */
+.hero {
+  max-width: 1200px;
+  margin: 28px auto 0;
+  padding: 0 24px;
+}
+
+.hero-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-right: 5px solid var(--gold-accent);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--gold-light);
+  color: var(--gold-accent);
+  border: 1px solid var(--gold-border);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: var(--navy-primary);
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.hero-desc {
+  color: var(--text-main);
+  font-size: 0.98rem;
+  max-width: 900px;
+  margin-bottom: 22px;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.stat-box {
+  background: var(--bg-tint);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.stat-num {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--navy-primary);
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Main Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+
+.section-block {
+  margin-top: 44px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-light);
+}
+
+.section-header h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--navy-primary);
+}
+
+.section-header p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Toolbar / Filter Bar */
+.toolbar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 280px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 16px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.92rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background: var(--bg-tint);
+  color: var(--text-main);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: var(--navy-secondary);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(30, 50, 82, 0.1);
+}
+
+.filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.83rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pill-btn:hover {
+  border-color: var(--navy-secondary);
+  color: var(--navy-primary);
+}
+
+.pill-btn.active {
+  background: var(--navy-primary);
+  color: #FFFFFF;
+  border-color: var(--navy-primary);
+}
+
+.results-meta {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Crime Cards Grid */
+.crimes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 18px;
+}
+
+.crime-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.crime-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold-border);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cat-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--navy-soft);
+  color: var(--navy-primary);
+}
+
+.card-statute {
+  font-size: 0.92rem;
+  color: var(--gold-accent);
+  font-weight: 700;
+}
+
+.crime-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--navy-primary);
+  margin-bottom: 8px;
+}
+
+.crime-summary {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  margin-bottom: 14px;
+}
+
+.crime-elements {
+  background: var(--bg-tint);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.crime-elements-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.crime-elements ul {
+  padding-right: 18px;
+  font-size: 0.85rem;
+  color: var(--text-main);
+}
+
+.crime-elements li {
+  margin-bottom: 2px;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+.penalty-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.btn-details {
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--navy-secondary);
+  background: transparent;
+  color: var(--navy-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-details:hover {
+  background: var(--navy-primary);
+  color: #FFFFFF;
+}
+
+/* Comparison Table */
+.table-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  box-shadow: var(--shadow-sm);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: right;
+}
+
+th {
+  background: var(--navy-primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  padding: 12px 14px;
+  white-space: nowrap;
+}
+
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: top;
+}
+
+tr:nth-child(even) td {
+  background: var(--bg-tint);
+}
+
+/* Case Scenarios / Quiz */
+.quiz-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.quiz-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.case-fact {
+  background: var(--gold-light);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  font-size: 0.96rem;
+  color: var(--text-main);
+}
+
+.case-fact strong {
+  color: var(--navy-primary);
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.option-btn {
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+  background: var(--bg-tint);
+  color: var(--text-main);
+  text-align: right;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--navy-secondary);
+  background: var(--navy-soft);
+}
+
+.option-btn.correct {
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.option-btn.wrong {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+.feedback-box {
+  display: none;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+.feedback-box.show {
+  display: block;
+}
+
+.feedback-box.correct {
+  background: var(--success-soft);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
+}
+
+.feedback-box.wrong {
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+}
+
+.quiz-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-primary {
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--navy-primary);
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--navy-secondary);
+}
+
+/* Study Notes / Disclaimer */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.note-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.note-box h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--navy-primary);
+  margin-bottom: 8px;
+}
+
+.note-box p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 200;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  max-width: 680px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 26px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+}
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.modal-close {
+  background: var(--bg-subtle);
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text-main);
+}
+
+.modal-section {
+  margin-bottom: 16px;
+}
+
+.modal-section h4 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--navy-primary);
+  margin-bottom: 6px;
+}
+
+.modal-section p,
+.modal-section li {
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.modal-section ul {
+  padding-right: 20px;
+}
+
+.legal-quote {
+  background: var(--bg-tint);
+  border-right: 3px solid var(--gold-accent);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 1.05rem;
+  color: var(--navy-primary);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 36px 20px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-light);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+}
+
+footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-light);
+  background: var(--bg-surface);
+}
+
+@media (max-width: 640px) {
+  .hero-card {
+    padding: 22px;
+  }
+
+  .crimes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="search-box">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="ابحث عن جريمة (مثال: السرقة، خيانة الأمانة، القتل، التزوير، الاختلاس)..."
+          aria-label="بحث في الجرائم"
+        />
+      </div>
+      <div class="filter-pills" id="categoryPills">
+        <button type="button" class="pill-btn active" data-category="all">الكل</button>
+        <button type="button" class="pill-btn" data-category="الأشخاص">جرائم الأشخاص</button>
+        <button type="button" class="pill-btn" data-category="الأموال">جرائم الأموال</button>
+        <button type="button" class="pill-btn" data-category="الوظيفة العامة">الوظيفة العامة</button>
+        <button type="button" class="pill-btn" data-category="الثقة العامة">الثقة العامة</button>
+      </div>
+    </div>
+    <div class="results-meta" id="resultsMeta">عرض جميع الجرائم</div>
+  </div>
+
+  <div class="crimes-grid" id="crimesGrid"></div>
+  <div class="empty-state" id="emptyState" style="display: none;">
+    لا توجد جرائم مطابقة لمعايير البحث الحالية. جرّب كلمة أخرى أو اختر «الكل».
+  </div>
+</section>
+
+<!-- Comparison Section -->
+<section id="comparison" class="section-block">
+  <div class="section-header">
+    <h2>مقارنة سريعة بين الجرائم المتقاربة</h2>
+    <p>الفرق الجوهري في محل الجريمة والركن المادي والركن المعنوي</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>الجريمة</th>
+          <th>الطائفة</th>
+          <th>محل الاعتداء</th>
+          <th>جوهر الركن المادي</th>
+          <th>الركن المعنوي</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>السرقة</strong></td>
+          <td>الأموال</td>
+          <td>منقول مملوك للغير</td>
+          <td>اختلاس (أخذ وإخراج من حيازة المجني عليه دون رضاه)</td>
+          <td>قصد جنائي عام + قصد خاص (تملك الشيء)</td>
+        </tr>
+        <tr>
+          <td><strong>خيانة الأمانة</strong></td>
+          <td>الأموال</td>
+          <td>منقول مملوك للغير في حيازة الجاني ناقصة اليد</td>
+          <td>اختلاس أو تبديد أو استعمال مال سُلّم بمقتضى عقد محدد</td>
+          <td>قصد جنائي عام (انصراف النية إلى تملك المال)</td>
+        </tr>
+        <tr>
+          <td><strong>النصب (الاحتيال)</strong></td>
+          <td>الأموال</td>
+          <td>مال منقول أو عقار / سند</td>
+          <td>استعمال طرق احتيالية أو إيهام بمشروع كاذب لتسلم المال</td>
+          <td>قصد جنائي عام + قصد خاص (الاستيلاء على مال الغير)</td>
+        </tr>
+        <tr>
+          <td><strong>الاختلاس</strong></td>
+          <td>الوظيفة العامة</td>
+          <td>أموال أو أوراق عامة أو مملوكة لجهة</td>
+          <td>اختلاس مال وُجد في حيازة الموظف بسبب وظيفته</td>
+          <td>قصد جنائي عام (إضافة المال إلى ملكه أو إضاعة حق الجهة)</td>
+        </tr>
+        <tr>
+          <td><strong>القتل العمد</strong></td>
+          <td>الأشخاص</td>
+          <td>حياة إنسان حي</td>
+          <td>نشاط إيجابي أو سلبي يفضي إلى الوفاة + علاقة سببية</td>
+          <td>قصد جنائي عام + قصد خاص (نية إزهاق الروح)</td>
+        </tr>
+        <tr>
+          <td><strong>تزوير المحررات</strong></td>
+          <td>الثقة العامة</td>
+          <td>محرر رسمي أو عرفي له حجية</td>
+          <td>تغيير الحقيقة في محرر بإحدى الطرق المقررة قانونًا مع احتمال الضرر</td>
+          <td>قصد جنائي عام + قصد خاص (نية استعمال المحرر فيما زوّر من أجله)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Interactive Case Quiz -->
+<section id="cases" class="section-block">
+  <div class="section-header">
+    <h2>تطبيقات عملية على الوقائع</h2>
+    <p>اختبر قدرتك على التكييف القانوني السليم للوقائع</p>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-progress">
+      <span id="caseCounter">الواقعة 1 من 5</span>
+      <span id="scoreCounter">النتيجة: 0 / 0</span>
+    </div>
+
+    <div class="case-fact" id="caseFact"></div>
+
+    <div class="options-grid" id="optionsGrid"></div>
+
+    <div class="feedback-box" id="feedbackBox"></div>
+
+    <div class="quiz-actions">
+      <button type="button" class="btn-primary" id="nextCaseBtn">الواقعة التالية ←</button>
+      <button type="button" class="btn-details" id="resetQuizBtn">إعادة بدء التدريب</button>
+    </div>
+  </div>
+</section>
+
+<!-- Study Notes -->
+<section id="notes" class="section-block">
+  <div class="section-header">
+    <h2>منهجية التحليل القانوني للجريمة</h2>
+    <p>خطوات عملية عند الإجابة عن أسئلة القضايا في الامتحانات</p>
+  </div>
+
+  <div class="notes-grid">
+    <div class="note-box">
+      <h3>1. التكييف القانوني للواقعة</h3>
+      <p>حدد النص القانوني والوصف الدقيق للجريمة قبل الخوض في العقوبة، وفرّق بين الجريمة التامة والشروع، وبين الفاعل الأصلي والشريك.</p>
+    </div>
+    <div class="note-box">
+      <h3>2. تفصيل الأركان والعلاقة السببية</h3>
+      <p>استعرض الركن المفترض (إن وُجد كالصفة أو الحيازة)، والركن المادي بعناصره الثلاثة (السلوك، النتيجة، السببية)، ثم الركن المعنوي (العمد أو الخطأ).</p>
+    </div>
+    <div class="note-box">
+      <h3>3. موانع المسؤولية والظروف</h3>
+      <p>تحقق من وجود سبب من أسباب الإباحة (كالدفاع الشرعي) أو مانع من موانع المسؤولية أو العقاب، والظروف المشددة أو المخففة.</p>
+    </div>
+  </div>
+</section>
+
+  <div class="modal-section">
+    <h4>التعريف والمحل القانوني</h4>
+    <p id="modalDefinition"></p>
+  </div>
+
+  <div class="modal-section">
+    <h4>الأركان الأساسية للجريمة</h4>
+    <ul id="modalElements"></ul>
+  </div>
+
+  <div class="modal-section">
+    <h4>نقطة تمييز دقيقة</h4>
+    <div class="legal-quote" id="modalDistinction"></div>
+  </div>
+
+  <div class="modal-section" style="margin-bottom: 0;">
+    <h4>الإطار العقابي العام</h4>
+    <p id="modalPenalty"></p>
+  </div>
+</div>
+
+
+    
