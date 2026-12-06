@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كلية الحقوق / قانون العقوبات — القسم الخاص (جرائم الأشخاص والأموال)</title>
+
+  <!-- Bootstrap 5 RTL CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Arabic Google Font (Cairo) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --blue-primary: #0b335c;
+      --blue-secondary: #1565a0;
+      --blue-accent: #2185c5;
+      --blue-soft: #eef5fc;
+      --blue-border: #c9dff5;
+      --text-dark: #0f2942;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      color: var(--text-dark);
+      background-color: #f6faff;
+      scroll-behavior: smooth;
+    }
+
+    .navbar-law {
+      background: linear-gradient(90deg, var(--blue-primary), var(--blue-secondary));
+      box-shadow: 0 4px 18px rgba(11, 51, 92, 0.2);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.08rem;
+    }
+
+    .nav-link {
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92) !important;
+      font-size: 0.9rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #ffffff !important;
+    }
+
+    .hero-section {
+      background: radial-gradient(circle at top right, #1b76b8 0%, #0b335c 65%, #061c33 100%);
+      color: #ffffff;
+      padding: 4.5rem 0 3.75rem;
+    }
+
+    .hero-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #e3f2fd;
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      padding: 1.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+    }
+
+    .section-tag {
+      color: var(--blue-secondary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      color: var(--blue-primary);
+      font-weight: 800;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+    }
+
+    .section-title::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 65px;
+      height: 4px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--blue-secondary), var(--blue-accent));
+    }
+
+    .law-card {
+      background: #ffffff;
+      border: 1px solid var(--blue-border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      height: 100%;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .law-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(11, 51, 92, 0.11);
+      border-color: var(--blue-secondary);
+    }
+
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      color: var(--blue-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .ref-tag {
+      display: inline-block;
+      background-color: var(--blue-soft);
+      color: var(--blue-primary);
+      border: 1px solid var(--blue-border);
+      border-radius: 6px;
+      padding: 0.1rem 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 0.45rem;
+    }
+
+    .filter-btn.active {
+      background-color: var(--blue-primary) !important;
+      border-color: var(--blue-primary) !important;
+      color: #fff !important;
+    }
+
+    .table-blue thead {
+      background-color: var(--blue-primary);
+      color: #ffffff;
+    }
+
+    .table-blue tbody tr {
+      cursor: pointer;
+    }
+
+    .table-blue tbody tr:hover {
+      background-color: var(--blue-soft);
+    }
+
+    .accordion-button:not(.collapsed) {
+      background-color: var(--blue-soft);
+      color: var(--blue-primary);
+      font-weight: 700;
+    }
+
+    .footer-law {
+      background: var(--blue-primary);
+      color: rgba(255, 255, 255, 0.9);
+      padding: 2.25rem 0;
+      margin-top: 4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-law sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
+        <i class="bi bi-bank2"></i>
+        <span>كلية الحقوق / قانون العقوبات (القسم الخاص)</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#lawNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="lawNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#intentional-murder">القتل العمد</a></li>
+          <li class="nav-item"><a class="nav-link" href="#manslaughter-harm">القتل الخطأ والإيذاء</a></li>
+          <li class="nav-item"><a class="nav-link" href="#theft">جريمة السرقة</a></li>
+          <li class="nav-item"><a class="nav-link" href="#fraud-adultery">النصب والزنا والامتحانات</a></li>
+          <li class="nav-item"><a class="nav-link" href="#comparison-matrix">مصفوفة الجرائم</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cases-faq">تطبيقات ومراجعة</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- المقدمة الرئيسية -->
+  <header id="top" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="hero-badge"><i class="bi bi-journal-bookmark-fill me-1"></i> مرجع أكاديمي — جرائم الاعتداء على الإنسان والمال</span>
+          <h1 class="display-5 fw-bold mb-3">قانون العقوبات — القسم الخاص</h1>
+          <p class="lead mb-4" style="color: #dceeff;">
+            منصة دراسية تفاعلية مبوبة بلون أزرق أكاديمي تجمع أحكام <strong>القتل العمد</strong>، <strong>القتل الخطأ والإيذاء</strong>، <strong>السرقة</strong>، و<strong>النصب</strong> مع الإشارات الواردة في الملفات المرفقة (الزنا وقانون مكافحة أعمال الإخلال بالامتحانات رقم 205 لسنة 2020) والكتاب المرجعي، مع إمكانية البحث الفوري وفتح بطاقات تفصيلية عند النقر.
+          </p>
+          <div class="mb-4">
+            <label for="globalSearchInput" class="form-label fw-bold text-white">بحث سريع داخل الجرائم والأحكام والتطبيقات:</label>
+            <input type="text" id="globalSearchInput" class="form-control form-control-lg" placeholder="ابحث مثلاً: سبق الإصرار، جارسون، التسليم الاضطراري، النصب، عاهة مستديمة، المادة 336..." />
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#intentional-murder" class="btn btn-light fw-bold text-primary px-4">جرائم الاعتداء على الإنسان</a>
+            <a href="#theft" class="btn btn-outline-light fw-semibold px-4">السرقة والنصب</a>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="hero-card">
+            <h5 class="fw-bold mb-3"><i class="bi bi-files me-2"></i>المصادر المرفقة المعتمدة</h5>
+            <ul class="list-unstyled small vstack gap-2 mb-0">
+              <li>
+                <strong>الكتاب المرجعي:</strong> كتاب جرائم الأشخاص والأموال (القتل بأنواعه، الإيذاء بأنواعه، وبداية السرقة).
+                <div class="ref-tag bg-white text-primary">الكتاب المرجعي المرفق</div>
+              </li>
+              <li>
+                <strong>شرائح القتل العمد:</strong> ملفا <code>القتل العمد 1_3.pdf</code> و<code>القتل العمد 2_3.pdf</code> (الأركان، الظروف المشددة، العذر المخفف، والإخلال بالامتحانات).
+                <div class="ref-tag bg-white text-primary">القتل العمد 1_3.pdf / القتل العمد 2_3.pdf</div>
+              </li>
+              <li>
+                <strong>شرائح القتل الخطأ والإيذاء والسرقة والنصب:</strong> ملفات <code>القتل الخطأ - الإيذاء (1)_3.pdf</code>، <code>السرقة_3.pdf</code>، و<code>النصب_3.pdf</code>.
+                <div class="ref-tag bg-white text-primary">القتل الخطأ - الإيذاء / السرقة_3 / النصب_3</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container my-5">
+
+    <!-- المحور الأول: القتل العمد -->
+    <section id="intentional-murder" class="py-4 searchable-section">
+      <div class="section-header">
+        <span class="section-tag">القسم الأول</span>
+        <h2 class="section-title">جريمة القتل العمد (المواد 230، 233، 234، 237 عقوبات)</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card" data-modal-title="الركن المادي والركن المعنوي في القتل العمد" data-modal-body="يقوم الركن المادي للقتل العمد على: (1) سلوك إجرامي إيجابي أو امتناع (ترك) يعتدي على حياة إنسان حي، (2) نتيجة إجرامية هي إزهاق الروح ووفاة المجني عليه، (3) علاقة سببية تربط السلوك بالوفاة بحيث يكون السلوك سبباً كافياً أو مساهماً في حدوثها. أما الركن المعنوي فهو القصد الجنائي العام بعنصريه: العلم (بأن الفعل من شأنه إزهاق روح إنسان حي) والإرادة (اتجاه الإرادة إلى ارتكاب الفعل وإحداث النتيجة)، ولا يُشترط الباعث ولا دقة إصابة الشخص المقصود (الخطأ في الشخص أو انحراف الإصابة لا ينفي القصد)." data-modal-ref="القتل العمد 1_3.pdf / الكتاب المرجعي">
+            <div class="icon-box"><i class="bi bi-shield-exclamation"></i></div>
+            <h5 class="fw-bold text-primary">الركن المادي والمعنوي</h5>
+            <p class="small text-secondary mb-2">
+              سلوك يعتدي على حياة إنسان حي، ونتيجة إجرامية هي الوفاة، وعلاقة سببية؛ يقترن بقصد جنائي عام قوامه العلم والإرادة المتجهة لإزهاق الروح.
+            </p>
+            <span class="ref-tag">القتل العمد 1_3.pdf • اضغط للتفاصيل</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card" data-modal-title="الظروف المشددة: سبق الإصرار، الترصد، والقتل بالسم" data-modal-body="تشدد العقوبة في القتل العمد بتوافر ظروف محددة، أبرزها: (1) سبق الإصرار: تصميم الجاني على الفعل وتدبيره بهدوء وروية قبل تنفيذه بعيداً عن ثورة الغضب أو الانفعال المفاجئ؛ (2) الترصد: تربص الجاني بالمجني عليه في مكان أو أماكن مدة من الزمن، سواء كان قصيراً أو طويلاً، بقصد قتله أو التعدي عليه؛ (3) القتل بالسم: استعمال مادة سامة تفتك بالحياة أياً كانت كيفية إعطائها أو إدارتها متى توافر العلم بسميتها وقصد إزهاق الروح." data-modal-ref="القتل العمد 1_3.pdf / القتل العمد 2_3.pdf">
+            <div class="icon-box"><i class="bi bi-exclamation-triangle"></i></div>
+            <h5 class="fw-bold text-primary">سبق الإصرار والترصد والسم</h5>
+            <p class="small text-secondary mb-2">
+              <strong>سبق الإصرار:</strong> تفكير هادئ وتدبير سابق. <strong>الترصد:</strong> تربص زمني ومكاني بالمجني عليه. <strong>السم:</strong> استخدام مادة قاتلة بطبيعتها مع القصد.
+            </p>
+            <span class="ref-tag">القتل العمد 1_3.pdf • اضغط للتفاصيل</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card" data-modal-title="الاقتران بجناية والعذر المخفف (مفاجأة الزوجة)" data-modal-body="يتشدد القتل العمد كذلك إذا اقترن بجناية أخرى أو ارتبط بها (المادة 234 عقوبات). وفي مقابل الظروف المشددة، نص المشرع على عذر قانوني مخفف (المادة 237 عقوبات) في حالة مفاجأة الزوج زوجته متلبسة بالزنا وقتلها في الحال ومن يزني بها، وفق الشروط القانونية المقررة التي توازن بين الاستفزاز الشديد وحماية الحياة." data-modal-ref="القتل العمد 2_3.pdf / الكتاب المرجعي">
+            <div class="icon-box"><i class="bi bi-scales"></i></div>
+            <h5 class="fw-bold text-primary">الاقتران بجناية والعذر المخفف</h5>
+            <p class="small text-secondary mb-2">
+              تشديد العقوبة عند الاقتران أو الارتباط بجناية (م234)، وعذر مخفف عند مفاجأة الزوج زوجته متلبسة بالزنا وقتلها في الحال ومن يزني بها (م237).
+            </p>
+            <span class="ref-tag">القتل العمد 2_3.pdf • اضغط للتفاصيل</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- المحور الثاني: القتل الخطأ والإيذاء -->
+    <section id="manslaughter-harm" class="py-4 searchable-section">
+      <div class="section-header">
+        <span class="section-tag">القسم الثاني</span>
+        <h2 class="section-title">القتل غير العمدي والإيذاء بأنواعه (المادة 238 وما بعدها)</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card" data-modal-title="القتل غير العمدي وصور الخطأ ومعاييره" data-modal-body="تتحقق جريمة القتل الخطأ (المادة 238 عقوبات) بوقوع وفاة إنسان نتيجة خطأ الجاني دون قصد إحداث الوفاة. وتتمثل صور الخطأ في: الرعونة، التفريط، الإهمال، عدم الانتباه، أو عدم مراعاة القوانين والقرارات واللوائح والأنظمة. ويُقاس الخطأ بمعيار موضوعي هو مسلك الشخص المعتاد إذا وُجد في الظروف الخارجية ذاتها للجاني، مع اقتران ذلك بقيام علاقة السببية بين الخطأ والوفاة، وتشديد العقوبة في حالات مثل الإخلال الجسيم بواجبات الوظيفة أو التعاطي أو تعدد الضحايا." data-modal-ref="القتل الخطأ - الإيذاء (1)_3.pdf / الكتاب المرجعي">
+            <div class="icon-box"><i class="bi bi-activity"></i></div>
+            <h5 class="fw-bold text-primary">القتل الخطأ وصور الخطأ</h5>
+            <p class="small text-secondary mb-2">
+              وفاة بلا قصد القتل نتيجة رعونة أو تفريط أو إهمال أو عدم انتباه أو مخالفة لوائح، وتُقاس بسلوك الشخص المعتاد مع رابطة السببية.
+            </p>
+            <span class="ref-tag">القتل الخطأ - الإيذاء (1)_3.pdf • اضغط للتفاصيل</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card" data-modal-title="الإيذاء العمدي وغير العمدي والعاهة المستديمة" data-modal-body="تشمل جرائم الإيذاء الاعتداء على سلامة جسم الإنسان وصحته، سواء كان عمدياً (ضرب أو جرح أو إعطاء مواد ضارة بقصد الإيذاء) أو غير عمدي (إصابة خطأ). وتتدرج العقوبة بحسب جسامة النتيجة: من الإيذاء البسيط، إلى الإصابة التي تعجز المجني عليه عن أعماله الشخصية مدة تزيد على عشرين يوماً، إلى إحداث عاهة مستديمة يستحيل برؤها أو يُقدَّر أن برءها مستحيل وتنقص من قدرة المجني عليه العضوية أو الذهنية، وصولاً إلى الضرب أو الإيذاء المفضي إلى موت دون قصد القتل." data-modal-ref="القتل الخطأ - الإيذاء (1)_3.pdf / الكتاب المرجعي">
+            <div class="icon-box"><i class="bi bi-bandaid"></i></div>
+            <h5 class="fw-bold text-primary">الإيذاء والعاهة والمفضي إلى موت</h5>
+            <p class="small text-secondary mb-2">
+              اعتداء على سلامة الجسم عمداً أو خطأً؛ تتدرج آثاره من الجرح والضرب البسيط والعجز عن العمل، إلى العاهة المستديمة أو الإفضاء إلى الموت.
+            </p>
+            <span class="ref-tag">القتل الخطأ - الإيذاء (1)_3.pdf • اضغط للتفاصيل</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card" data-modal-title="الضابط الفاصل بين القتل العمد والضرب المفضي إلى موت" data-modal-body="الفيصل الجوهري بين القتل العمد والضرب أو الإيذاء المفضي إلى موت هو الركن المعنوي (القصد الجنائي): ففي القتل العمد تتجه إرادة الجاني إلى إزهاق الروح، أما في الضرب المفضي إلى موت فإرادته تتجه إلى الإيذاء فحسب فتتحقق الوفاة نتيجة محتملة أو متوقعة دون أن يقصدها الجاني، ويُستخلص القصد من ظروف الواقعة ونوع الأداة وموضع الإصابة وتكرار الضربات." data-modal-ref="القتل العمد 1_3.pdf / القتل الخطأ - الإيذاء (1)_3.pdf">
+            <div class="icon-box"><i class="bi bi-intersect"></i></div>
+            <h5 class="fw-bold text-primary">التمييز عن الضرب المفضي إلى موت</h5>
+            <p class="small text-secondary mb-2">
+              العبرة باتجاه القصد: قصد إزهاق الروح في القتل العمد، مقابل قصد الإيذاء فقط مع حدوث الوفاة في الضرب المفضي إلى موت.
+            </p>
+            <span class="ref-tag">القتل الخطأ - الإيذاء (1)_3.pdf • اضغط للتفاصيل</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- المحور الثالث: جريمة السرقة -->
+    <section id="theft" class="py-4 searchable-section">
+      <div class="section-header">
+        <span class="section-tag">القسم الثالث</span>
+        <h2 class="section-title">جريمة السرقة (المادة 311 عقوبات وما بعدها)</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card" data-modal-title="محل السرقة ونظريات الاختلاس" data-modal-body="محل السرقة هو مال مادي، منقول، مملوك للغير (فلا سرقة في العقار بطبيعته ولا في المال المباح ولا في المال المملوك للجاني وحده). وتدور المناقشة الفقهية حول معنى (الاختلاس): النظرية التقليدية ترى أنه انتزاع الشيء خلسة أو عنوة دون رضاء المالك؛ ونظرية التسليم الاضطراري أو المادي تميّز بين التسليم الناقل للحيازة الكاملة والتسليم المادي أو الاضطراري؛ بينما تقوم نظرية جارسون (Garçon) على الحيازة وشروط التسليم المانع من الاختلاس (أن يكون التسليم إرادياً صادراً ممن له سلطة عليه وناقلاً للحيازة الكاملة لا مجرد اليد العارضة أو التسليم المؤقت)." data-modal-ref="السرقة_3.pdf / الكتاب المرجعي">
+            <div class="icon-box"><i class="bi bi-bag-x"></i></div>
+            <h5 class="fw-bold text-primary">المحل ونظريات الاختلاس (جارسون)</h5>
+            <p class="small text-secondary mb-2">
+              المحل: مال مادي منقول مملوك للغير. والاختلاس يُفسر عبر النظريات التقليدية والتسليم الاضطراري ونظرية جارسون القائمة على طبيعة الحيازة وشروط التسليم.
+            </p>
+            <span class="ref-tag">السرقة_3.pdf • اضغط للتفاصيل</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card" data-modal-title="الركن المعنوي في السرقة ونية التملك" data-modal-body="السرقة جريمة عمدية يتطلب ركنها المعنوي القصد الجنائي العام (العلم بأن المنقول مملوك للغير وأن الفعل اختلاس بغير رضاء صاحبه، وإرادة الاختلاس) مقترناً بقصد خاص أو نية التملك (الظهور على المال بمظهر المالك أو التصرف فيه كما يملك صاحب المال)، فلا تقوم السرقة إذا اقتصر قصد الجاني على مجرد الانتفاع المؤقت ثم الرد دون نية التملك أو الاستئثار، ما لم ينص القانون على خلاف ذلك." data-modal-ref="السرقة_3.pdf / الكتاب المرجعي">
+            <div class="icon-box"><i class="bi bi-key"></i></div>
+            <h5 class="fw-bold text-primary">الركن المعنوي ونية التملك</h5>
+            <p class="small text-secondary mb-2">
+              تستلزم قصداً جنائياً عاماً (العلم والإرادة) إضافة إلى نية التملك والاستئثار بالمنقول المملوك للغير، ولا يكفي مجرد الرغبة في الإضرار.
+            </p>
+            <span class="ref-tag">السرقة_3.pdf • اضغط للتفاصيل</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card" data-modal-title="صور وظروف السرقة والتطبيقات العملية" data-modal-body="تتنوع صور السرقة بين البسيطة والمشددة بحسب الظروف والملابسات (كالليل، تعدد الجناة، حمل سلاح، أو ارتكابها في مكان مسكون أو طريق عام)، كما تُعالج التطبيقات الفقهية والقضائية فروضاً دقيقة مثل تسليم الشيء لفحصه أو معاينته أو نقله تحت رقابة صاحبه، والفرق بين الاختلاس الذي يكوّن سرقة وبين خيانة الأمانة أو النصب متى انتقلت الحيازة الناقلة أو استُعملت طرق احتيالية." data-modal-ref="السرقة_3.pdf">
+            <div class="icon-box"><i class="bi bi-list-check"></i></div>
+            <h5 class="fw-bold text-primary">ظروف التشديد والتطبيقات</h5>
+            <p class="small text-secondary mb-2">
+              دراسة حالات التشديد والتمييز الدقيق بين الاختلاس في السرقة وتسليم الشيء في فروض الفحص أو الرقابة أو انتقال الحيازة.
+            </p>
+            <span class="ref-tag">السرقة_3.pdf • اضغط للتفاصيل</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- المحور الرابع: النصب والزنا والامتحانات -->
+    <section id="fraud-adultery" class="py-4 searchable-section">
+      <div class="section-header">
+        <span class="section-tag">القسم الرابع</span>
+        <h2 class="section-title">جريمة النصب (المادة 336) وأحكام تكميلية في الملفات</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card" data-modal-title="السلوك الاحتيالي في جريمة النصب (المادة 336 عقوبات)" data-modal-body="لا يكفي مجرد الكذب المجرد لقيام جريمة النصب، بل يشترط القانون سلوكاً احتيالياً متمثلاً في: (1) استعمال وسيلة احتيالية من الوسائل المحددة حصراً (كالاستعانة بطرف ثالث أو مظاهر خارجية كاذبة تعزز الكذب وتمنحه مصداقية)، أو (2) التصرف في عقار أو منقول بغير حق ممن لا يملك التصرف أو لا صفة له، أو (3) اتخاذ اسم كاذب أو انتحال صفة غير صحيحة، وذلك بقصد الاحتيال على المجني عليه وسلب ماله." data-modal-ref="النصب_3.pdf">
+            <div class="icon-box"><i class="bi bi-person-badge"></i></div>
+            <h5 class="fw-bold text-primary">السلوك الاحتيالي والصفة الكاذبة</h5>
+            <p class="small text-secondary mb-2">
+              تجاوز الكذب المجرد إلى وسائل احتيالية، أو التصرف في مال بغير حق، أو اتخاذ اسم كاذب / انتحال صفة غير صحيحة لسلب مال الغير.
+            </p>
+            <span class="ref-tag">النصب_3.pdf • اضغط للتفاصيل</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card" data-modal-title="النتيجة الإجرامية ورابطة السببية والتطبيقات في النصب" data-modal-body="تتحقق النتيجة الإجرامية في النصب باستيلاء الجاني على كل أو بعض مال الغير (منقول أو سند أو إبراء أو التزام)، ويلزم قيام علاقة سببية مباشرة بين السلوك الاحتيالي وتسليم المال؛ فإذا سلم المجني عليه المال لسبب آخر مستقل أو لعلمه بالخداع لم تقم الجريمة التامة، وتتناول الشرائح تطبيقات عملية توضح الفارق بين النصب والاحتيال المدني أو عدم تنفيذ التعاقد." data-modal-ref="النصب_3.pdf">
+            <div class="icon-box"><i class="bi bi-arrow-repeat"></i></div>
+            <h5 class="fw-bold text-primary">النتيجة والسببية وتطبيقات النصب</h5>
+            <p class="small text-secondary mb-2">
+              الاستيلاء على مال الغير نتيجة مباشرة للخداع والوسيلة الاحتيالية، مع تطبيقات عملية تفرق بين النصب والمنازعات المدنية.
+            </p>
+            <span class="ref-tag">النصب_3.pdf • اضغط للتفاصيل</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4 searchable-item">
+          <div class="law-card" data-modal-title="أحكام الزنا وقانون مكافحة أعمال الإخلال بالامتحانات رقم 205 لسنة 2020" data-modal-body="تتضمن الملفات المرفقة إشارات وأحكاماً متعلقة بجريمة الزنا وارتباطها بالظروف أو الأعذار، كما تتضمن إشارة إلى القانون رقم 205 لسنة 2020 بشأن مكافحة أعمال الإخلال بالامتحانات الذي يجرّم الغش أو التسريب أو الترويج أو المعاونة في الإخلال بنظام الامتحانات وتوقيع العقوبات المقررة قانوناً لحماية نزاهتها." data-modal-ref="القتل العمد 2_3.pdf / القتل الخطأ - الإيذاء (1)_3.pdf">
+            <div class="icon-box"><i class="bi bi-shield-check"></i></div>
+            <h5 class="fw-bold text-primary">الزنا وقانون الإخلال بالامتحانات</h5>
+            <p class="small text-secondary mb-2">
+              أحكام مرتبطة بجريمة الزنا، وإشارات إلى القانون رقم 205 لسنة 2020 لمكافحة أعمال الإخلال بالامتحانات وحماية نزاهتها.
+            </p>
+            <span class="ref-tag">القتل العمد 2_3.pdf / الإيذاء • اضغط للتفاصيل</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- المحور الخامس: مصفوفة المقارنة بين الجرائم -->
+    <section id="comparison-matrix" class="py-4 searchable-section">
+      <div class="section-header d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+        <div>
+          <span class="section-tag">القسم الخامس</span>
+          <h2 class="section-title">مصفوفة مقارنة الجرائم</h2>
+        </div>
+        <div class="btn-group flex-wrap" role="group">
+          <button type="button" class="btn btn-outline-primary filter-btn active" data-filter="all">الكل</button>
+          <button type="button" class="btn btn-outline-primary filter-btn" data-filter="إنسان">جرائم الأشخاص</button>
+          <button type="button" class="btn btn-outline-primary filter-btn" data-filter="مال">جرائم الأموال</button>
+          <button type="button" class="btn btn-outline-primary filter-btn" data-filter="تكميلي">أحكام تكميلية</button>
+        </div>
+      </div>
+
+      <div class="table-responsive law-card p-0 overflow-hidden">
+        <table class="table table-blue align-middle mb-0 small">
+          <thead>
+            <tr>
+              <th class="py-3 px-3">الجريمة / الموضوع</th>
+              <th class="py-3 px-3">التصنيف</th>
+              <th class="py-3 px-3">المحل المعتدى عليه</th>
+              <th class="py-3 px-3">الركن المعنوي / القصد</th>
+              <th class="py-3 px-3">أبرز النقاط المميزة</th>
+              <th class="py-3 px-3">المرجع</th>
+            </tr>
+          </thead>
+          <tbody id="crimesTableBody">
+            <tr class="searchable-item" data-group="إنسان" data-modal-title="القتل العمد" data-modal-body="إزهاق روح إنسان حي عمداً بقصد جنائي عام (علم وإرادة)، ويُشدد بسبق الإصرار والترصد والسم والاقتران بجناية، ويُخفف في حالة المادة 237." data-modal-ref="القتل العمد 1_3.pdf / القتل العمد 2_3.pdf">
+              <td class="fw-bold px-3">القتل العمد (م230، 233، 234، 237)</td>
+              <td class="px-3"><span class="badge bg-primary">إنسان</span></td>
+              <td class="px-3">حياة إنسان حي</td>
+              <td class="px-3">قصد جنائي عام (إرادة إزهاق الروح)</td>
+              <td class="px-3">سبق الإصرار، الترصد، السم، الاقتران، عذر م237</td>
+              <td class="px-3"><span class="ref-tag">القتل العمد 1_3 / 2_3</span></td>
+            </tr>
+            <tr class="searchable-item" data-group="إنسان" data-modal-title="القتل الخطأ" data-modal-body="وفاة إنسان حي بغير قصد القتل نتيجة خطأ (رعونة، تفريط، إهمال، عدم انتباه، مخالفة لوائح) مع قيام رابطة السببية." data-modal-ref="القتل الخطأ - الإيذاء (1)_3.pdf">
+              <td class="fw-bold px-3">القتل غير العمدي (م238)</td>
+              <td class="px-3"><span class="badge bg-primary">إنسان</span></td>
+              <td class="px-3">حياة إنسان حي</td>
+              <td class="px-3">خطأ غير عمدي (معيار الشخص المعتاد)</td>
+              <td class="px-3">صور الخطأ الخمس ورابطة السببية وحالات التشديد</td>
+              <td class="px-3"><span class="ref-tag">القتل الخطأ - الإيذاء</span></td>
+            </tr>
+            <tr class="searchable-item" data-group="إنسان" data-modal-title="جرائم الإيذاء" data-modal-body="الاعتداء على سلامة الجسم أو الصحة عمداً أو خطأً، وتتفاوت خطورته بحسب العجز والعاهة المستديمة أو الإفضاء إلى الموت." data-modal-ref="القتل الخطأ - الإيذاء (1)_3.pdf">
+              <td class="fw-bold px-3">الإيذاء والعاهة والمفضي إلى موت</td>
+              <td class="px-3"><span class="badge bg-primary">إنسان</span></td>
+              <td class="px-3">سلامة الجسم والصحة</td>
+              <td class="px-3">قصد الإيذاء في العمدي / خطأ في غير العمدي</td>
+              <td class="px-3">العاهة المستديمة، مدة العجز، الضرب المفضي لموت</td>
+              <td class="px-3"><span class="ref-tag">القتل الخطأ - الإيذاء</span></td>
+            </tr>
+            <tr class="searchable-item" data-group="مال" data-modal-title="جريمة السرقة" data-modal-body="اختلاس مال منقول مملوك للغير بنية التملك؛ وتُبحث فيه نظريات الاختلاس والتسليم الاضطراري ونظرية جارسون والظروف المشددة." data-modal-ref="السرقة_3.pdf">
+              <td class="fw-bold px-3">السرقة (م311 وما بعدها)</td>
+              <td class="px-3"><span class="badge bg-info text-dark">مال</span></td>
+              <td class="px-3">مال مادي منقول مملوك للغير</td>
+              <td class="px-3">قصد عام + نية التملك والاستئثار</td>
+              <td class="px-3">نظريات الاختلاس، جارسون، التسليم الاضطراري</td>
+              <td class="px-3"><span class="ref-tag">السرقة_3.pdf</span></td>
+            </tr>
+            <tr class="searchable-item" data-group="مال" data-modal-title="جريمة النصب" data-modal-body="الاستيلاء على مال الغير بالاحتيال عبر وسائل احتيالية أو تصرف في مال بغير حق أو اسم كاذب / صفة غير صحيحة." data-modal-ref="النصب_3.pdf">
+              <td class="fw-bold px-3">النصب (م336)</td>
+              <td class="px-3"><span class="badge bg-info text-dark">مال</span></td>
+              <td class="px-3">مال الغير (منقول أو سند أو ذمة)</td>
+              <td class="px-3">قصد الاحتيال وسلب المال مع السببية</td>
+              <td class="px-3">تجاوز الكذب المجرد، الصفة الكاذبة، التطبيقات</td>
+              <td class="px-3"><span class="ref-tag">النصب_3.pdf</span></td>
+            </tr>
+            <tr class="searchable-item" data-group="تكميلي" data-modal-title="أحكام الزنا والإخلال بالامتحانات" data-modal-body="إشارات لأحكام الزنا والقانون رقم 205 لسنة 2020 الخاص بمكافحة أعمال الإخلال بالامتحانات." data-modal-ref="القتل العمد 2_3.pdf / الإيذاء">
+              <td class="fw-bold px-3">الزنا وقانون الامتحانات 205/2020</td>
+              <td class="px-3"><span class="badge bg-secondary">تكميلي</span></td>
+              <td class="px-3">النظام الأسري / نزاهة الامتحانات</td>
+              <td class="px-3">قصد جنائي بحسب كل جريمة</td>
+              <td class="px-3">العذر المخفف في الزنا وتجريم الإخلال بالامتحانات</td>
+              <td class="px-3"><span class="ref-tag">القتل العمد 2_3 / الإيذاء</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- المحور السادس: تطبيقات ومراجعة تفاعلية -->
+    <section id="cases-faq" class="py-4">
+      <div class="section-header">
+        <span class="section-tag">القسم السادس</span>
+        <h2 class="section-title">أسئلة مراجعة وتطبيقات عملية</h2>
+      </div>
+      <div class="accordion shadow-sm rounded-3 overflow-hidden" id="penalAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+              لماذا لا يكفي الكذب المجرد لقيام جريمة النصب وفق المادة 336 عقوبات؟
+            </button>
+          </h2>
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#penalAccordion">
+            <div class="accordion-body">
+              لأن الكذب المجرد شائع في المعاملات ولا يرقى بذاته إلى السلوك الاحتيالي الذي اشترطه المشرع، بل يلزم اقترانه بوسيلة احتيالية أو تصرف في مال بغير حق أو اتخاذ اسم كاذب أو انتحال صفة غير صحيحة تفضي إلى تسليم المال. <span class="ref-tag">النصب_3.pdf</span>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+              ما جوهر نظرية جارسون (Garçon) في جريمة السرقة؟
+            </button>
+          </h2>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#penalAccordion">
+            <div class="accordion-body">
+              تربط الاختلاس بالحيازة وطبيعة التسليم؛ فإذا كان التسليم إرادياً وناقلاً للحيازة الكاملة فلا اختلاس، بينما يظل الاختلاس قائماً إذا لم تنتقل الحيازة الكاملة أو وقع تسليم مادي/اضطراري أو مؤقت لا يمنع من اعتبار أخذ الشيء اختلاساً. <span class="ref-tag">السرقة_3.pdf</span>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+              ما الفرق بين سبق الإصرار والترصد في القتل العمد؟
+            </button>
+          </h2>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#penalAccordion">
+            <div class="accordion-body">
+              سبق الإصرار ظرف نفسي قوامه التفكير الهادئ والتدبير السابق قبل التنفيذ، أما الترصد فظرف مادي/مكاني وزماني قوامه تربص الجاني بالمجني عليه في مكان ما فترة من الزمن انتظاراً للفرصة. <span class="ref-tag">القتل العمد 1_3.pdf</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة التفاصيل المنبثقة عند النقر على البطاقة أو الصف -->
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header" style="background: var(--blue-primary); color: #fff;">
+          <h5 class="modal-title fw-bold" id="modalTitle"></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p id="modalBody" class="mb-3 lh-lg" style="color: var(--text-dark);"></p>
+          <span id="modalRef" class="ref-tag"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer-law">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <div><strong>كلية الحقوق / قانون العقوبات — القسم الخاص</strong> — مرجع مبوب بلون أزرق أكاديمي</div>
+      <div class="small" id="currentYearText"></div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // تصفية جدول الجرائم
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const tableRows = document.querySelectorAll('#crimesTableBody tr');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const selectedGroup = btn.getAttribute('data-filter');
+
+        tableRows.forEach((row) => {
+          const rowGroup = row.getAttribute('data-group');
+          row.style.display = (selectedGroup === 'all' || rowGroup === selectedGroup) ? '' : 'none';
+        });
+      });
+    });
+
+    // بحث فوري في البطاقات والصفوف
+    const searchInput = document.getElementById('globalSearchInput');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const term = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('.searchable-item').forEach((item) => {
+          const modalBodyText = (item.getAttribute('data-modal-body') || '').toLowerCase();
+          const text = item.textContent.toLowerCase() + ' ' + modalBodyText;
+          item.style.display = text.includes(term) ? '' : 'none';
+        });
+      });
+    }
+
+    // نافذة التفاصيل عند النقر على البطاقات أو الصفوف
+    const detailModalEl = document.getElementById('detailModal');
+    if (detailModalEl && window.bootstrap) {
+      const detailModal = new bootstrap.Modal(detailModalEl);
+      document.querySelectorAll('[data-modal-title]').forEach((el) => {
+        el.addEventListener('click', () => {
+          document.getElementById('modalTitle').textContent = el.getAttribute('data-modal-title') || '';
+          document.getElementById('modalBody').textContent = el.getAttribute('data-modal-body') || '';
+          document.getElementById('modalRef').textContent = el.getAttribute('data-modal-ref') || '';
+          detailModal.show();
+        });
+      });
+    }
+
+    // السنة الحالية
+    const yearEl = document.getElementById('currentYearText');
+    if (yearEl) {
+      yearEl.textContent = `© ${new Date().getFullYear()} كلية الحقوق — جميع الحقوق محفوظة`;
+    }
+  </script>
+</body>
+</html>
